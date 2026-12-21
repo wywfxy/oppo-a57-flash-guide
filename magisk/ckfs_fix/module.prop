@@ -1,0 +1,6 @@
+id=ckfs_fix
+name=ColorOS root 红杠修正（ck.fs 基准替换）
+version=1.0
+versionCode=1
+author=OPPO-A57-刷机指南
+description=把 /system/etc/security/ck.fs 换成「当前 /system 清单 md5」，让 RUtils 比对相等，SystemUI 不再点亮 root 红杠。换过系统后用 scripts/ckfs_patch.sh --recompute 重算并覆盖 system/etc/security/ck.fs。

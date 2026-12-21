@@ -1,0 +1,17 @@
+# 固件/备份/镜像不进仓库
+*.rar
+*.ofp
+*.ozip
+*.bin
+*.img
+*.mbn
+*.zip
+bak/
+fw/
+loaders/
+!scripts/*.py
+
+# 本机路径与日志
+*.log
+*.err
+*.txt
