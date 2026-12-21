@@ -314,45 +314,44 @@ adb push magisk/ckfs_fix/module.prop /sdcard/ && adb shell su -c 'cp /sdcard/mod
 | `resetprop ro.build.tags=release-keys` | **无效** | 判据是清单 md5，不是 tag（本机 `/system` 已被改，换 tag 也补不上） |
 | `oppo.service.rutils.enable=0` 停掉守护进程 | **无效** | 本机出厂就是 0；停掉后 native 拿不到结果，返回 -1，反而照样点亮 |
 
-**值不值得关**：你要的是「桌面干净、当靶机不碍眼」，那就是上面一条命令的事，成本已经低到不用权衡。
-只有一点要记着：**以后再用 EDL 刷任何东西、或 OTA 改了 `/system`，清单 md5 会变**，
+**要不要关**：一条命令的事，不想看到这条红条就关掉，成本已经很低。
+有一点要记着：**以后再走 EDL 刷机、或者 OTA 改动了 `/system`，清单 md5 会变**，
 用 `--recompute` 重算一次模块里的 `ck.fs` 即可，否则红杠会自己回来。
 
-## 12. 这份文档在公开资料里的位置（别把它当「独一份」）
+## 12. 参考资料与出处
 
-说实话：**流程不是独一份，2017 年就有人在 XDA 发过 CPH1701 的 9008 root 教程**。把这份文档的价值
-说清楚，比假装它是首创更有用。
+这套流程的骨架来自下面这些公开资料，能对应上的环节逐条列出来：
 
-社区已有的东西（都能搜到）：
-
-| 已有 | 内容 | 和本文档的差别 |
+| 环节 | 出处 | 借用情况 |
 |---|---|---|
-| XDA《Oppo a57 root [working!!]》(2017) | MiFlash + TWRP3.1.1 工具包，三键进 9008 | 现成工具包，不讲原理；TWRP 版本老 |
-| 奇兔 / 7to 教程 (2019) | MiFlash 线刷奇兔 recovery + SuperSU | 同上，依赖特定工具包 |
-| 酷安《平替 MiFlash 线刷 TWRP 获取 ROOT》(2024) | 救砖包 → 降级 → 刷处理过的 boot + aboot | **明确警告「刷完可能倒屏/花屏」但没给修法** |
-| B 站教程 (2024) | 降级 + 9008 + TWRP + Magisk | 步骤视频化，缺分区/扇区级信息 |
-| Hydra 工具日志 (2023) | 同机型 HWID `0x0006b0e1`、PK_HASH `77a22b92…` | 商业工具，看不到内部动作 |
-| [affggh/oppo_fake_signature](https://github.com/affggh/oppo_fake_signature) | 改 LK 让启动校验放行的签名伪造 | 思路相反：**它改验签方，本文档改被验方** |
-| XDA LineageOS 21/22 for A57 (2026-11) | 第三方 ROM，配 Magisk + fake sign zip | 要刷 ROM 走这条，不要用本文档的第 5/6 节 |
+| 9008/EDL 进法、Sahara 握手、MiFlash + TWRP 工具包 | XDA《Oppo a57 root [working!!]》（2017） | 9008 这部分以它为基础；原帖用现成工具包，不讲原理，配的 TWRP 是 3.1.1 |
+| 线刷 recovery + SuperSU 的降级路线 | 奇兔 / 7to 教程（2019） | 同样是工具包路线，依赖特定版本 |
+| 救砖包 → 降级 → 刷改过的 boot + aboot | 酷安《平替 MiFlash 线刷 TWRP 获取 ROOT》（2024） | 降级和刷 boot 的顺序照它的；该文提到「刷完可能倒屏/花屏」但没有修法，第 7 节补的就是这一段 |
+| 视频版整体步骤 | B 站 A57 刷机教程（2024） | 用来核对步骤顺序，没有分区和扇区层面的信息 |
+| 同机型 HWID `0x0006b0e1`、PK_HASH `77a22b92…` | Hydra 工具运行日志（2023） | 交叉确认机器身份，工具本身闭源 |
+| 改 LK 让启动校验放行 | [affggh/oppo_fake_signature](https://github.com/affggh/oppo_fake_signature) | 它改的是验签方，本文补签名块改的是被验方，两条路互不冲突，可以互相参考 |
+| Android 7+ 的第三方 ROM | XDA LineageOS 21/22 for A57（2026-11） | 要升级系统走这条，不要用本文第 5、6 节 |
+| EDL 协议实现、OFP 解包 | bkerler/edl、odhcpd/oppo_decrypt | 见文末链接 |
+| boot 打补丁 | Magisk（topjohnwu） | 第 5 节的 img 修补直接用 Magisk 自带功能 |
 
-本文档里**确实少见**的五处：
+### 上面这些资料里没有的部分
 
-1. **不刷 fake-sign zip，而是自己补签名块**——`ANDROID!` 头按 pagesize 对齐后，签名块固定 `0x4F8 + 4`=1276 字节。
-   社区通行做法是改 LK；自己算签名块的做法没见到公开记录，代价是每次换 boot 都要重算。
-2. **180° 倒置的具体修法**。社区只到「可能会倒屏，确认你的屏没问题」这一句警告，没有下文。
-   本文档给出根因（面板 DTB 的 `qcom,mdss-dsi-panel-orientation`）和两条修法（改 DTB / 改 debugfs）。
-   这是换过屏的 A57 最常踩的坑，也是这份文档最值得留的部分。
-3. **分区 LBA 表**（aboot `0x70000`、boot `0x71000`、recovery `0x91000`）。公开教程全在工具包里点按钮，
-   没人写落到哪个扇区——而这是判断「到底写没写进去」的唯一硬判据。
-4. **9008 掉线自动重试**（`flash_watch.ps1`）。公开教程的说法是「多重复几遍」，这里把它变成了轮询 + 6 次重试。
-5. **「发现您的手机被ROOT」红杠的判据和关法**。公开讨论一律停在「冻管家 / 装 Xposed / 别管它」，
-   没人拆到 SystemUI `OppoHighlightUtil` → `RUtils.OppoRUtilsCompareSystemMD5` → `librutils.so` 里那条
-   `find /system | … | md5sum → /cache/ckfs`，也没人说过基准文件 `/system/etc/security/ck.fs` 是
-   **32 位 hex 逐字符 XOR 0x9D**、且把自己排除在清单之外。所以「改一个 33 字节文件就关掉」这件事，
-   在公开资料里查不到（第 11 章 + `evidence/root-banner.md`）。
+以下几处是照着自己的机器一步步量出来的，公开教程里没写到这一层，做法和验证过程都留在仓库里：
 
-反过来，本文档**不如**公开资料的地方也要说：现成工具包（MiFlash + A57 TWRP 工具包）对新手快得多；
-想上 Android 7+ 应该去看 LineageOS 那条线，本机 Android 6.0.1 的天花板就在这里。
+1. **签名块长度**。`ANDROID!` 头按 pagesize 对齐后，OPPO 的签名块固定 `0x4F8 + 4` = 1276 字节。
+   社区通行做法是刷 fake-sign zip 改 LK；直接补签名块的做法是本文自己算的，代价是每次换 boot 都要重算新值。
+2. **180° 倒置的修法**。根因是面板 DTB 里的 `qcom,mdss-dsi-panel-orientation`，两条修法分别是改 DTB 和改 debugfs。
+   换过屏的 A57 最容易碰上这个问题，社区资料一般停在「可能会倒屏」这句提醒。
+3. **分区 LBA 表**：aboot `0x70000`、boot `0x71000`、recovery `0x91000`。现成工具包都是点按钮，
+   写进去之后要确认落点，只能靠这张表。
+4. **9008 掉线自动重试**（`flash_watch.ps1`）：轮询 9008 出现并自动拉起 QSaharaServer，失败等下一次上电，最多 6 次。
+5. **「发现您的手机被ROOT」红杠**：判定链是 SystemUI `OppoHighlightUtil` → `RUtils.OppoRUtilsCompareSystemMD5` →
+   `librutils.so` 里那条 `find /system | … | md5sum → /cache/ckfs`；基准文件 `/system/etc/security/ck.fs` 是
+   32 位 hex 逐字符 XOR 0x9D，并且把自己排除在清单之外。依据这条链，改一个 33 字节文件就能关掉红杠，
+   不用装 Xposed（第 11 章，完整过程在 `evidence/root-banner.md`）。
+
+也有不如现成工具包的地方：MiFlash 加 A57 TWRP 工具包对新手快得多，本文要自己补签名、自己进 9008，
+前置步骤更长；想上 Android 7+ 直接看第 12 节的 LineageOS 那条线，Android 6.0.1 是这台机器的上限。
 
 ## 附：仓库里的脚本
 
