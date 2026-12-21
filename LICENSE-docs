@@ -1,0 +1,37 @@
+# 文档授权：CC BY-SA 4.0
+
+本仓库的**文档**——`README.md`、`evidence/root-banner.md`，以及其中的分区表、判定链说明、
+实测记录等文字与表格——采用
+[知识共享 署名-相同方式共享 4.0 国际许可协议（CC BY-SA 4.0）](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans) 授权。
+
+作者：wywfxy · 仓库：<https://github.com/wywfxy/oppo-a57-flash-guide>
+
+## 你可以
+
+- **共享**：以任何媒介或格式复制、发行本文档；
+- **演绎**：修改、转换或以本文档为基础进行创作，包括翻译、摘编成视频或图文教程。
+
+只要遵守下列条款，许可人不能撤销这些自由。
+
+## 你必须遵守
+
+- **署名**：注明作者（wywfxy）、给出仓库链接，并说明是否作了修改。
+  搬运到论坛、公众号、视频简介里时，把仓库链接带上就算合格；
+- **相同方式共享**：如果你修改了本文档再发布，你的版本也要用 CC BY-SA 4.0（或兼容协议）授权；
+- **不得增加额外限制**：不能对本文档施加法律条款或技术措施，限制别人做上面允许的事。
+
+## 不覆盖的部分
+
+- 本仓库的**代码**（`scripts/`、`evidence/scan_string.py`、`magisk/` 下的脚本）按 MIT 授权，见 `LICENSE`；
+- OPPO、ColorOS、Magisk、TWRP 等名称与固件、工具本身的权利归各自所有者，本文档只描述操作过程，
+  不附带任何固件、镜像或厂商文件。
+
+## 免责
+
+本文档按「现状」提供，不附带任何担保。EDL 是售后级操作，按本文档操作造成的设备损坏、
+数据丢失、保修失效由操作者自行承担。
+
+---
+
+协议全文（中文）：<https://creativecommons.org/licenses/by-sa/4.0/legalcode.zh-hans>
+协议全文（英文）：<https://creativecommons.org/licenses/by-sa/4.0/legalcode.en>

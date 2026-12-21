@@ -1,5 +1,9 @@
 # OPPO A57（CPH1701）EDL 刷机与 root
 
+[![code license](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
+[![docs license](https://img.shields.io/badge/docs-CC%20BY--SA%204.0-lightgrey)](LICENSE-docs)
+[![stars](https://img.shields.io/github/stars/wywfxy/oppo-a57-flash-guide?style=social)](https://github.com/wywfxy/oppo-a57-flash-guide/stargazers)
+
 适用于 OPPO A57 / CPH1701 / CPH1701EX（MSM8940，Android 6.0.1，ColorOS 3.0）。
 官方不给解锁码，fastboot 也没放开，所以全部操作走 **9008（EDL）** 底层刷写，不需要等 OPPO 的签名校验放过。
 
@@ -31,6 +35,7 @@
 | `evidence/scan_string.py` | 在 apk / jar / oat 里搜字符串，用来定位某个提示属于哪个组件（只用标准库） |
 | `scripts/` | 补签名块、改 DTB 面板方向、补 recovery 大小、9008 掉线重试、关红条 |
 | `magisk/ckfs_fix/` | 关红条用的 Magisk 模块 |
+| `LICENSE` / `LICENSE-docs` | 代码 MIT，文档 CC BY-SA 4.0，见「授权」一节 |
 
 ## 本机档案（`adb shell getprop` + Sahara 握手信息实测）
 
@@ -398,6 +403,25 @@ adb push magisk/ckfs_fix/module.prop /sdcard/ && adb shell su -c 'cp /sdcard/mod
 - **未验证**：路线 A（改 aboot）在本机的长期稳定性——本机最终走的是路线 B；
 - **没做**：Android 7+ 的自制 ROM（本机停在 6.0.1；社区有 LineageOS 21/22 for A57，那是另一条路线，见第 12 节）；
 - **没做**：绕过 OPPO 的 AVB 做「无 Magisk 的 systemless」——这台机器 Android 6，没有 AVB2。
+
+## 授权
+
+- **代码**（`scripts/`、`evidence/scan_string.py`、`magisk/` 下的脚本）：[MIT](LICENSE)；
+- **文档**（本 README、`evidence/root-banner.md`）：[CC BY-SA 4.0](LICENSE-docs)。
+
+转载、搬运、转成视频都可以，要求只有一条：带上仓库链接和作者名，改过内容的话说明改了什么。
+说明写在这里是因为 CC BY-SA 本身只写了「署名」，具体到怎么算署名容易含糊，这样省事。
+
+## 关于
+
+这是我自己那台 A57 从救砖一路做到关红条的过程，顺序、扇区、字节值都按实测写，
+写完才发现同机型能对着一步一步抄的资料基本只有零散的帖子。
+
+- 有对不上的地方、或者你的机器是另一个版本（`CPH1701EX` / 换过屏 / 已经 root 坏了），
+  直接开 [Issues](https://github.com/wywfxy/oppo-a57-flash-guide/issues) 说，能复现的我补进正文；
+- 如果这套流程帮你救回了一台机器，点个 **Star** 比什么都实在——它能让人搜
+  「A57 root」「CPH1701 9008」「OPPO 红条」的时候更容易翻到这个仓库；
+- 同类折腾记录都发在 <https://github.com/wywfxy>，后面换机型会另开仓库，不会堆在这里。
 
 ## 参考
 
